@@ -14,20 +14,28 @@ describe('technical SEO routes', () => {
     await helpers.close();
   });
 
-  test('serves crawlable Persian landing HTML with unique metadata and visible content', async () => {
-    const response = await helpers.site.get('/');
+  test('keeps the existing React landing and restaurant discovery routes with route-specific metadata', async () => {
+    const [home, restaurants] = await Promise.all([
+      helpers.site.get('/'),
+      helpers.site.get('/restaurants'),
+    ]);
 
-    expect(response.status).toBe(200);
-    expect(response.headers['content-type']).toContain('text/html');
-    expect(response.data).toContain('<html lang="fa-IR" dir="rtl">');
-    expect(response.data).toContain('<link rel="canonical" href="https://www.zoodmiz.ir/">');
-    expect(response.data).toContain('<h1>رستوران مناسب را پیدا کنید؛ منو، مسیر و رزرو را یک‌جا ببینید</h1>');
-    expect(response.data).toContain('"@type":"Organization"');
-    expect(response.data).toContain('"@type":"FAQPage"');
+    expect(home.status).toBe(200);
+    expect(home.headers['content-type']).toContain('text/html');
+    expect(home.data).toContain('<html lang="fa-IR" dir="rtl">');
+    expect(home.data).toContain('<div dir="rtl" id="root"></div>');
+    expect(home.data).toContain('rel="canonical" href="https://www.zoodmiz.ir/"');
+    expect(home.data).toContain('"@type": "Organization"');
+    expect(home.data).not.toContain('رستوران مناسب را پیدا کنید؛ منو، مسیر و رزرو را یک‌جا ببینید');
+
+    expect(restaurants.status).toBe(200);
+    expect(restaurants.data).toContain('<div dir="rtl" id="root"></div>');
+    expect(restaurants.data).toContain('<title>فهرست رستوران‌ها و منوی دیجیتال | زودمیز</title>');
+    expect(restaurants.data).toContain('<link rel="canonical" href="https://www.zoodmiz.ir/restaurants">');
   });
 
   test('every configured static SEO page returns one visible H1, a canonical URL, and an HTML response', async () => {
-    const paths = [...staticUrls(), '/restaurants'];
+    const paths = staticUrls().filter((path) => path !== '/');
     const responses = await Promise.all(paths.map((path) => helpers.site.get(path)));
 
     responses.forEach((response, index) => {

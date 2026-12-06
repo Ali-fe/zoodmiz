@@ -74,6 +74,11 @@ The `render.yaml` Blueprint deploys the app as one Node.js web service: it build
 
 Uploaded images are stored on a persistent disk mounted at `server/uploads`, so they remain available across deploys. The Blueprint uses a paid Starter service plan with a 1 GB disk.
 
+### 6. Deploying to Vercel
+Set the Vercel project Root Directory to the repository root. `vercel.json` builds the Vite client into `server/public`, serves those generated files as static assets, and rewrites application routes to the single `api/index.js` Express function. Add `MONGO_URL` and `JWT_SECRET` in Vercel Project Settings; configure SMS and map provider keys there only if those integrations are enabled.
+
+Vercel Functions do not provide persistent local disk storage. Restaurant image uploads written to `server/uploads` therefore need an object-storage adapter before relying on uploads in a Vercel deployment. Render remains configured with a persistent upload disk.
+
 ---
 
 ## Project Structure

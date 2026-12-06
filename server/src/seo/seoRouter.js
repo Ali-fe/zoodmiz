@@ -625,13 +625,6 @@ router.get('/sitemap.xml', async (req, res) => {
   res.set('Cache-Control', 'public, max-age=300').type('application/xml').send(xml);
 });
 
-router.get('/', async (req, res) => sendStaticPage(res, await renderHome()));
-
-router.get('/restaurants', async (req, res) => {
-  const result = await renderRestaurantsIndex();
-  sendStaticPage(res, result.html, 200, result.robots);
-});
-
 router.get('/r/:restaurantId/:slug?', async (req, res) => {
   const { restaurantId, slug } = req.params;
   if (!mongoose.isValidObjectId(restaurantId)) {
