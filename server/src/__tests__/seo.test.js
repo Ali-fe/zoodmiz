@@ -3,6 +3,9 @@ const Edible = require('../models/edible.model');
 const { startTestServer } = require('../../test/testServer');
 const { restaurantPath, staticUrls } = require('../seo/seoRouter');
 const { restoreVercelRequestPath } = require('../utils/vercelRequest');
+const vercelConfig = require('../../../vercel.json');
+const fs = require('fs');
+const path = require('path');
 
 describe('technical SEO routes', () => {
   let helpers;
@@ -37,6 +40,28 @@ describe('technical SEO routes', () => {
     const script = await helpers.site.get(scriptRequest.url);
     expect(script.status).toBe(200);
     expect(script.headers['content-type']).toContain('javascript');
+  });
+
+  test('keeps Vite assets out of the Vercel Function rewrite and serves built JS and CSS', async () => {
+    const assetRewrite = vercelConfig.rewrites.find((rewrite) => rewrite.source.includes('assets/'));
+
+    expect(assetRewrite).toBeDefined();
+    expect(assetRewrite.source).toContain('(?!assets/|photos/');
+
+    const indexHtml = fs.readFileSync(
+      path.join(__dirname, '..', '..', 'public', 'index.html'),
+      'utf8',
+    );
+    const assetPaths = [...indexHtml.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)]
+      .map((match) => match[1]);
+    expect(assetPaths.length).toBeGreaterThanOrEqual(2);
+
+    const assets = await Promise.all(assetPaths.map((assetPath) => helpers.site.get(assetPath)));
+    assets.forEach((asset) => {
+      expect(asset.status).toBe(200);
+      expect(asset.headers['content-type']).toMatch(/javascript|text\/css/);
+      expect(asset.data).not.toContain('API not found');
+    });
   });
 
   test('keeps the existing React landing and restaurant discovery routes with route-specific metadata', async () => {
