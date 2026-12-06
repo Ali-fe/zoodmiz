@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 interface FooterProps {
   onFeaturesClick?: () => void;
   onHowClick?: () => void;
-  onPricingClick?: () => void;
+  onGettingStartedClick?: () => void;
   onFaqClick?: () => void;
   onContactClick?: () => void;
 }
@@ -17,8 +17,8 @@ const socialClass =
 const jalaliYear = () =>
   new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date());
 
-const Footer = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onContactClick }: FooterProps) => {
-  const isLanding = !!(onFeaturesClick || onHowClick || onPricingClick || onFaqClick || onContactClick);
+const Footer = ({ onFeaturesClick, onHowClick, onGettingStartedClick, onFaqClick, onContactClick }: FooterProps) => {
+  const isLanding = !!(onFeaturesClick || onHowClick || onGettingStartedClick || onFaqClick || onContactClick);
 
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
@@ -57,8 +57,8 @@ const Footer = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onCon
                     </button>
                   </li>
                   <li>
-                    <button type="button" onClick={onPricingClick} className={linkClass}>
-                      تعرفه‌ها
+                    <button type="button" onClick={onGettingStartedClick} className={linkClass}>
+                      شروع استفاده
                     </button>
                   </li>
                   <li>

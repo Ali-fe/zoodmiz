@@ -5,7 +5,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 interface NavbarProps {
   onFeaturesClick?: () => void;
   onHowClick?: () => void;
-  onPricingClick?: () => void;
+  onGettingStartedClick?: () => void;
   onFaqClick?: () => void;
   onContactClick?: () => void;
 }
@@ -13,14 +13,14 @@ interface NavbarProps {
 const linkClass =
   "relative text-sm text-gray-600 transition-colors duration-200 hover:text-primary-600 after:absolute after:bottom-[-6px] after:start-0 after:h-0.5 after:w-0 after:rounded-full after:bg-primary after:transition-all after:duration-300 hover:after:w-full dark:text-gray-300 dark:hover:text-primary-300";
 
-const Navbar = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onContactClick }: NavbarProps) => {
+const Navbar = ({ onFeaturesClick, onHowClick, onGettingStartedClick, onFaqClick, onContactClick }: NavbarProps) => {
   const [open, setOpen] = useState(false);
 
   const items = [
     { label: "خانه", to: "/", onClick: undefined },
     { label: "ویژگی‌ها", to: undefined, onClick: onFeaturesClick },
     { label: "چطور کار می‌کند", to: undefined, onClick: onHowClick },
-    { label: "تعرفه‌ها", to: undefined, onClick: onPricingClick },
+    { label: "شروع استفاده", to: undefined, onClick: onGettingStartedClick },
     { label: "پرسش‌ها", to: undefined, onClick: onFaqClick },
     { label: "تماس با ما", to: undefined, onClick: onContactClick },
   ];
