@@ -2,6 +2,7 @@ const Restaurant = require('../models/restaurant.model');
 const Edible = require('../models/edible.model');
 const { startTestServer } = require('../../test/testServer');
 const { restaurantPath, staticUrls } = require('../seo/seoRouter');
+const { restoreVercelRequestPath } = require('../utils/vercelRequest');
 
 describe('technical SEO routes', () => {
   let helpers;
@@ -12,6 +13,30 @@ describe('technical SEO routes', () => {
 
   afterAll(async () => {
     await helpers.close();
+  });
+
+  test('restores Vercel rewritten paths and serves the original assets and API route', async () => {
+    const request = {
+      url: '/api/index?__vercel_path=%2Fapi%2Ftest&refresh=1',
+    };
+
+    expect(restoreVercelRequestPath(request)).toBe(true);
+    expect(request.url).toBe('/api/test?refresh=1');
+    const apiResponse = await helpers.site.get(request.url);
+    expect(apiResponse.status).toBe(200);
+    expect(apiResponse.data).toEqual({ msg: 'test api response' });
+
+    const directFunctionRequest = { url: '/api/index' };
+    expect(restoreVercelRequestPath(directFunctionRequest)).toBe(false);
+    expect(directFunctionRequest.url).toBe('/api/index');
+
+    const html = await helpers.site.get('/');
+    const scriptPath = html.data.match(/src="(\/assets\/[^"]+\.js)"/)[1];
+    const scriptRequest = { url: `/api/index?__vercel_path=${encodeURIComponent(scriptPath)}` };
+    restoreVercelRequestPath(scriptRequest);
+    const script = await helpers.site.get(scriptRequest.url);
+    expect(script.status).toBe(200);
+    expect(script.headers['content-type']).toContain('javascript');
   });
 
   test('keeps the existing React landing and restaurant discovery routes with route-specific metadata', async () => {

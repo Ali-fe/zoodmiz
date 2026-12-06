@@ -60,14 +60,15 @@
 
 - `node --check` برای router SEO، Express app و تست‌ها: موفق.
 - `npm run build` در `client`: موفق؛ TypeScript نیز با همان build بررسی شد.
-- تست‌های HTTP برای حفظ پوسته React صفحه خانه و فهرست رستوران‌ها، metadata مسیرمحور، HTML صفحات محتوایی، schema، robots، sitemap پویا، نمایه‌پذیری پروفایل رستوران، slug canonical، noindex صفحات خصوصی، 301 و 404: موفق.
+- تست‌های HTTP برای حفظ پوسته React صفحه خانه و فهرست رستوران‌ها، بازیابی مسیرهای rewriteشده Vercel، بارگذاری JS از خروجی build، API، metadata مسیرمحور، HTML صفحات محتوایی، schema، robots، sitemap پویا، نمایه‌پذیری پروفایل رستوران، slug canonical، noindex صفحات خصوصی، 301 و 404: موفق.
 - بررسی `git diff --check`: بدون خطای whitespace.
 - ساخت sitemap و HTML از طریق تست‌های Express و MongoDB تستی اعتبارسنجی شده‌اند؛ اطلاعات واقعی تولید تغییر داده نشده است.
 
 ## محدودیت‌ها و کارهای باقی‌مانده
 
 - این تغییرات هنوز روی دامنه production منتشر نشده‌اند؛ بعد از deploy باید HTML، redirectها، robots و sitemap روی دامنه canonical دوباره بررسی شوند.
-- تنظیم Vercel از Function واحد `api/index.js` و rewrite به Express استفاده می‌کند و خروجی Vite همچنان در `server/public` ساخته می‌شود. برای فعال‌سازی روی پروژه، Root Directory باید ریشه مخزن باشد و متغیرهای محیطی لازم در داشبورد Vercel تنظیم شوند.
+- خطای deployment بررسی‌شده از rewrite ثابت همه درخواست‌ها به `/api/index` می‌آمد: Vercel مسیر اصلی asset و API را به Express منتقل نمی‌کرد و Express برای JS/CSS پاسخ `API not found` می‌داد. rewrite اکنون مسیر اصلی را به Function منتقل می‌کند و `api/index.js` آن را پیش از اجرای Express بازمی‌گرداند؛ خروجی Vite همچنان در `server/public` ساخته می‌شود.
+- تنظیم فعلی Vercel از Function واحد `api/index.js` استفاده می‌کند. Root Directory باید ریشه مخزن باشد و `MONGO_URL` و `JWT_SECRET` در داشبورد Vercel تنظیم شده باشند. تغییرات محلی هنوز نیاز به commit/deploy دارند تا در URL منتشرشده فعال شوند.
 - Core Web Vitals، LCP، INP و CLS از داده میدانی یا Lighthouse اندازه‌گیری نشده‌اند؛ کاهش اندازه bundle ورودی با lazy loading انجام شده، اما نتیجه باید پس از deploy و روی موبایل واقعی اندازه‌گیری شود.
 - تبدیل خودکار تصاویر آپلودی به WebP/AVIF و تولید اندازه‌های responsive پیاده‌سازی نشده است. مخزن از قبل شامل تصاویر WebP است، اما تصاویر رستوران‌ها را می‌توان با فرمت‌های JPEG/PNG/GIF نیز آپلود کرد؛ بهینه‌سازی واقعی آن‌ها نیازمند خط پردازش تصویر و تصمیم محصولی است.
 - لینک‌های داخلی صفحات پیاده‌سازی‌شده و routeهای اصلی با تست HTTP بررسی شده‌اند؛ crawl کامل production، اعتبارسنجی خارجی Schema، ابزار Mobile-Friendly و گزارش Search Console انجام نشده‌اند.
