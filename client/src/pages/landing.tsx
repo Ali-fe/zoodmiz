@@ -181,6 +181,8 @@ export default function Landing() {
         <img
           src="/photos/hero-restaurant.jpeg"
           alt="رستوران مدرن با منوی دیجیتال"
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent" />

@@ -26,9 +26,14 @@ const startTestServer = async ({ database }) => {
   const baseURL = `http://127.0.0.1:${server.address().port}/api`;
 
   const api = axios.create({ baseURL, validateStatus: () => true });
+  const site = axios.create({
+    baseURL: `http://127.0.0.1:${server.address().port}`,
+    validateStatus: () => true
+  });
 
   return {
     api,
+    site,
     ownerCookie: ({ userId, restaurantId }) =>
       `token=${createJWT({ userId, role: 'admin', restaurantId })}`,
     customerCookie: ({ customerId, phone }) =>

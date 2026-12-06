@@ -11,6 +11,7 @@ import { Navbar, Sidebar } from "../../components/dashboard/index";
 import { User } from "../../types/user";
 import Edible from "../../types/edible";
 import { Order } from "../../hooks/useOrders";
+import PageSEO from "../../components/pageseo";
 
 interface CartItem extends Edible {
   quantity: number;
@@ -121,6 +122,7 @@ function Dashboard() {
         setEditingOrder,
       }}
     >
+      <PageSEO />
       <div
         dir="rtl"
         className="flex h-screen flex-col bg-cream font-vazirmatn text-gray-900 transition-colors duration-200 dark:bg-gray-900 dark:text-white"

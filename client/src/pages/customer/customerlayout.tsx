@@ -5,6 +5,7 @@ import CustomerNavbar from '../../components/customer/navbar';
 import { useCustomer, useLogoutCustomer, useMenu, useRequestOtp, useVerifyOtp } from '../../hooks/useCustomer';
 import PhoneModal from '../../components/customer/PhoneModal';
 import OtpModal from '../../components/customer/OtpModal';
+import PageSEO from '../../components/pageseo';
 
 // Customer Context
 export const CustomerContext = createContext<any>(null);
@@ -116,6 +117,7 @@ const CustomerLayout = () => {
   return (
     <CustomerContext.Provider value={contextValue}>
       <div className="min-h-screen bg-cream font-vazirmatn text-gray-900 transition-colors duration-200 dark:bg-gray-900 dark:text-white" dir="rtl">
+        <PageSEO />
         <CustomerNavbar userMenuRef={userMenuRef as React.RefObject<HTMLDivElement>} />
         <Outlet />
         <PhoneModal
