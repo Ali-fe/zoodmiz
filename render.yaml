@@ -24,3 +24,9 @@ services:
         sync: false
       - key: KavenegarAPIKey
         sync: false
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: NESHAN_SERVICE_API_KEY
+        sync: false
+      - key: NESHAN_WEB_API_KEY
+        sync: false

@@ -1,41 +1,32 @@
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-// import { lazy, Suspense } from "react";
-// // Lazy load PublicMenu
-// const PublicMenu = lazy(() => import("./pages/publicmenu"));
 import "./index.css";
 import {
   HomeLayout,
   Landing,
   Error
 } from "./pages";
-import {
-  CustomerLayout,
-  CustomerMenu,
-  Restaurants,
-  MyReservations
-} from "./pages/customer";
+const CustomerLayout = lazy(() => import("./pages/customer/customerlayout"));
+const CustomerMenu = lazy(() => import("./pages/customer/menu"));
+const Restaurants = lazy(() => import("./pages/customer/restaurants"));
+const MyReservations = lazy(() => import("./pages/customer/reservations"));
 
-import {
-  Menu,
-  Edibles,
-  Orders,
-  Edible,
-  Overview,
-  Profile,
-  Settings,
-  Tables,
-  Images,
-  Login,
-  Register,
-  Dashboard,
-  DashboardError,
-  Notifications,
-  Reservations
-} from "./pages/dashboard/index";
+const Menu = lazy(() => import("./pages/dashboard/menu"));
+const Edibles = lazy(() => import("./pages/dashboard/edibles"));
+const Orders = lazy(() => import("./pages/dashboard/orders"));
+const Edible = lazy(() => import("./pages/dashboard/edible"));
+const Overview = lazy(() => import("./pages/dashboard/overview"));
+const Profile = lazy(() => import("./pages/dashboard/profile"));
+const Settings = lazy(() => import("./pages/dashboard/settings"));
+const Tables = lazy(() => import("./pages/dashboard/tables"));
+const Images = lazy(() => import("./pages/dashboard/images"));
+const Dashboard = lazy(() => import("./pages/dashboard/dashboard"));
+const DashboardError = lazy(() => import("./pages/dashboard/dashboarderror"));
+const Notifications = lazy(() => import("./pages/dashboard/notifications"));
+const Reservations = lazy(() => import("./pages/dashboard/reservations"));
 
-import { action as resigterAction } from "./pages/dashboard/register";
-import { action as loginAction } from "./pages/dashboard/login";
-import { loader as dashboardLoader } from "./pages/dashboard/dashboard";
+import Register, { action as resigterAction } from "./pages/dashboard/register";
+import Login, { action as loginAction } from "./pages/dashboard/login";
 
 const router = createBrowserRouter([
   {
@@ -65,7 +56,7 @@ const router = createBrowserRouter([
     children: [
       {
         element: <Dashboard />,
-        loader: dashboardLoader,
+        loader: async () => (await import("./pages/dashboard/dashboard")).loader(),
         children: [
           {
             index: true,
@@ -141,7 +132,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-cream dark:bg-gray-900" aria-label="در حال بارگذاری" />}>
+      <RouterProvider router={router} />
+    </Suspense>
+  );
 }
 
 export default App;

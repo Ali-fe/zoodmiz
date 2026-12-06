@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 interface FooterProps {
   onFeaturesClick?: () => void;
   onHowClick?: () => void;
-  onPricingClick?: () => void;
+  onGettingStartedClick?: () => void;
   onFaqClick?: () => void;
   onContactClick?: () => void;
 }
@@ -17,8 +17,8 @@ const socialClass =
 const jalaliYear = () =>
   new Intl.DateTimeFormat('fa-IR', { year: 'numeric' }).format(new Date());
 
-const Footer = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onContactClick }: FooterProps) => {
-  const isLanding = !!(onFeaturesClick || onHowClick || onPricingClick || onFaqClick || onContactClick);
+const Footer = ({ onFeaturesClick, onHowClick, onGettingStartedClick, onFaqClick, onContactClick }: FooterProps) => {
+  const isLanding = !!(onFeaturesClick || onHowClick || onGettingStartedClick || onFaqClick || onContactClick);
 
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
@@ -28,8 +28,8 @@ const Footer = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onCon
           {/* برند */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-primary-400 to-primary-600 shadow-card">
-                <img src="/photos/zoodmiz.svg" alt="" className="h-6 w-6" />
+              <span className="grid h-14 w-20 place-items-center">
+                <img src="/photos/zoodmiz.svg" alt="" className="h-13 w-full object-contain" />
               </span>
               <span className="bg-gradient-to-l from-primary-300 to-primary-500 bg-clip-text font-vazirmatn-title text-2xl font-bold text-transparent">
                 زودمیز
@@ -57,8 +57,8 @@ const Footer = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onCon
                     </button>
                   </li>
                   <li>
-                    <button type="button" onClick={onPricingClick} className={linkClass}>
-                      تعرفه‌ها
+                    <button type="button" onClick={onGettingStartedClick} className={linkClass}>
+                      شروع استفاده
                     </button>
                   </li>
                   <li>

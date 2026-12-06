@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci && npm ci --prefix server && npm ci --prefix client",
+  "buildCommand": "npm run build",
+  "outputDirectory": "server/public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "server/public/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/index?__vercel_path=/"
+    },
+    {
+      "source": "/:path((?!assets/|photos/|vite\\.svg).*)",
+      "destination": "/api/index?__vercel_path=/:path*"
+    }
+  ]
+}

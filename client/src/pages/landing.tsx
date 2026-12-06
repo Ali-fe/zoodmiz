@@ -3,7 +3,6 @@ import { useRef, useState, type RefObject } from "react";
 import {
   FaBolt,
   FaBookOpen,
-  FaCheckCircle,
   FaChevronDown,
   FaEnvelope,
   FaMapMarkerAlt,
@@ -16,7 +15,7 @@ import {
   FaUtensils,
   FaUserPlus,
 } from "react-icons/fa";
-import { features, pricingPlans, testimonials } from "../data/data";
+import { features } from "../data/data";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import FeatureCard from "../components/featurecard";
@@ -53,60 +52,60 @@ const contacts = [
 
 const journeys = {
   restaurant: {
-    label: "مسیر رستوران",
-    hint: "از ساخت حساب تا دیدن اولین گزارش فروش.",
+    label: "برای رستوران",
+    hint: "از ساخت حساب تا مدیریت منو، میز و سفارش.",
     steps: [
       {
-        title: "حساب رستوران را بسازید",
-        text: "نام، آدرس و شماره تماس را وارد کنید؛ پس از تایید شماره، پنل شما آماده است.",
+        title: "حساب رستوران را ایجاد کنید",
+        text: "اطلاعات مدیر، نام رستوران و آدرس را ثبت کنید و سپس وارد پنل شوید.",
         icon: <FaUserPlus />,
       },
       {
         title: "منو و میزها را بچینید",
-        text: "دسته‌بندی‌های دلخواه، غذاها با قیمت و تصویر، و میزها با ظرفیت هر کدام.",
+        text: "دسته‌بندی، غذا، قیمت و تصویر را ثبت کنید و میزها و ظرفیت آن‌ها را تعریف کنید.",
         icon: <FaUtensils />,
       },
       {
-        title: "کیو‌آر هر میز را چاپ کنید",
-        text: "هر میز لینک اختصاصی خودش را دارد؛ آن را روی میز بگذارید تا مشتری مستقیم به منوی همان میز برود.",
+        title: "QR میزها را در اختیار مشتری بگذارید",
+        text: "لینک اختصاصی هر میز، مشتری را به منوی دیجیتال همان میز می‌رساند.",
         icon: <FaQrcode />,
       },
       {
-        title: "سفارش و رزرو را مدیریت کنید",
-        text: "سفارش‌های ورودی، وضعیت میزها و گزارش فروش را لحظه‌ای در داشبورد ببینید.",
+        title: "عملیات را از پنل پیگیری کنید",
+        text: "سفارش‌ها، رزروها و وضعیت میزها را مدیریت کنید و گزارش‌های موجود را ببینید.",
         icon: <FaTachometerAlt />,
       },
     ],
   },
   customer: {
-    label: "مسیر مشتری",
-    hint: "از پیدا کردن رستوران تا نشستن سر میز رزروشده.",
+    label: "برای مهمان",
+    hint: "از کشف رستوران اطراف تا رزرو و سفارش از روی میز.",
     steps: [
       {
-        title: "رستوران نزدیک را پیدا کنید",
-        text: "با جستجو یا موقعیت دستگاه، رستوران‌های اطراف را با فاصله‌شان ببینید.",
+        title: "رستوران‌های اطراف را پیدا کنید",
+        text: "با جست‌وجو یا اجازه دسترسی به موقعیت، رستوران‌ها و فاصله آن‌ها را بررسی کنید.",
         icon: <FaSearchLocation />,
       },
       {
-        title: "منوی به‌روز را ببینید",
-        text: "قیمت‌ها و تصاویر همان لحظه از پنل رستوران تازه می‌شود؛ منوی کاغذی لازم نیست.",
+        title: "منو و مسیر را بررسی کنید",
+        text: "جزئیات و منوی ثبت‌شده را ببینید؛ زمان رانندگی در صورت دسترسی، تخمینی است.",
         icon: <FaBookOpen />,
       },
       {
-        title: "سفارش بدهید یا میز رزرو کنید",
-        text: "از روی میز سفارش ثبت کنید یا برای تا چهارده روز آینده میز رزرو کنید.",
-        icon: <FaShoppingBasket />,
+        title: "برای زمان دلخواه درخواست رزرو بدهید",
+        text: "زمان و ظرفیت را انتخاب کنید و وضعیت درخواست رزرو خود را پیگیری کنید.",
+        icon: <FaTable />,
       },
       {
-        title: "راحت بنشینید",
-        text: "ورود با شماره موبایل و رمز یک‌بارمصرف است و سفارش بی‌درنگ به آشپزخانه می‌رسد.",
-        icon: <FaCheckCircle />,
+        title: "از منوی میز سفارش ثبت کنید",
+        text: "با اسکن QR میز، منوی همان میز را باز کنید و سفارش را برای رستوران بفرستید.",
+        icon: <FaShoppingBasket />,
       },
     ],
   },
 };
 
-const journeyOrder = ["restaurant", "customer"] as const;
+const journeyOrder = ["customer", "restaurant"] as const;
 type JourneyKey = (typeof journeyOrder)[number];
 
 const faqs = [
@@ -127,36 +126,29 @@ const faqs = [
     a: "در صفحه میزهای داشبورد، هر میز با شماره، ظرفیت و برچسب آزاد، رزرو یا اشغال نمایش داده می‌شود و می‌توانید وضعیتش را دستی تغییر دهید.",
   },
   {
-    q: "چند شعبه دارم، چطور مدیریتشان کنم؟",
-    a: "برای زنجیره‌ها و رستوران‌های چندشعبه‌ای سطح ویژه را در نظر گرفته‌ایم؛ با ما تماس بگیرید تا ساختار دسترسی تیمی و نقش‌ها را با هم بچینیم.",
+    q: "زمان رسیدن به رستوران دقیق است؟",
+    a: "زمان مسیر یک برآورد است و به اجازه موقعیت مکانی، پوشش و تنظیم سرویس نقشه و شرایط مسیر وابسته است؛ زمان رسیدن تضمین نمی‌شود.",
   },
   {
-    q: "تعرفه‌ها چه‌طور پرداخت می‌شود؟",
-    a: "قرارداد بلندمدت نداریم. می‌توانید از سطح پایه رایگان شروع کنید و هر زمان که خواستید سطح سرویس را عوض کنید.",
+    q: "شرایط همکاری و تعرفه رستوران چیست؟",
+    a: "برای آگاهی از شرایط فعلی راه‌اندازی و همکاری با تیم زودمیز تماس بگیرید؛ جزئیات بر اساس نیاز رستوران اعلام می‌شود.",
   },
 ];
 
-const ctaLinkClass = (highlighted: boolean) =>
-  `block w-full rounded-xl px-4 py-2.5 text-center text-sm font-bold transition-all duration-300 ${
-    highlighted
-      ? "bg-white text-primary-700 hover:bg-primary-50"
-      : "bg-primary text-white shadow-card hover:bg-primary-600 hover:shadow-lift"
-  }`;
-
 const featurePills = [
-  { icon: <FaQrcode />, text: "کیو‌آر اختصاصی هر میز" },
-  { icon: <FaTable />, text: "رزرو میز تا ۱۴ روز آینده" },
-  { icon: <FaTachometerAlt />, text: "گزارش فروش لحظه‌ای" },
+  { icon: <FaSearchLocation />, text: "کشف رستوران‌های اطراف" },
+  { icon: <FaTable />, text: "ثبت درخواست رزرو میز" },
+  { icon: <FaQrcode />, text: "سفارش از منوی QR میز" },
 ];
 
 export default function Landing() {
   const featuresRef = useRef<HTMLElement>(null);
   const howRef = useRef<HTMLElement>(null);
-  const pricingRef = useRef<HTMLElement>(null);
+  const gettingStartedRef = useRef<HTMLElement>(null);
   const faqRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
 
-  const [journey, setJourney] = useState<JourneyKey>("restaurant");
+  const [journey, setJourney] = useState<JourneyKey>("customer");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const { restaurants, isLoading } = useRestaurants();
@@ -179,7 +171,7 @@ export default function Landing() {
       <Navbar
         onFeaturesClick={() => scrollTo(featuresRef)}
         onHowClick={() => scrollTo(howRef)}
-        onPricingClick={() => scrollTo(pricingRef)}
+        onGettingStartedClick={() => scrollTo(gettingStartedRef)}
         onFaqClick={() => scrollTo(faqRef)}
         onContactClick={() => scrollTo(contactRef)}
       />
@@ -189,6 +181,8 @@ export default function Landing() {
         <img
           src="/photos/hero-restaurant.jpeg"
           alt="رستوران مدرن با منوی دیجیتال"
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/35 to-transparent" />
@@ -200,32 +194,32 @@ export default function Landing() {
             <div className="animate-fade-up space-y-6 text-white">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold backdrop-blur ring-1 ring-white/25">
                 <FaBolt className="h-3 w-3" />
-                سفارش، منو و رزرو میز در یک پنل
+                کشف رستوران، رزرو میز و مدیریت سفارش
               </span>
               <h1 className="font-vazirmatn-title text-3xl font-bold leading-tight drop-shadow-lg md:text-5xl">
-                منوی رستوران،{' '}
+                از پیدا کردن رستوران تا{' '}
                 <span className="inline-block rounded-xl bg-white/15 px-2 py-0.5 ring-1 ring-white/25">
-                  روی میز
+                  سفارش روی میز
                 </span>{' '}
-                مشتری
               </h1>
               <p className="max-w-xl text-base leading-relaxed text-primary-50/95 md:text-lg">
-                زودمیز منوی دیجیتال، سفارش از روی میز و رزرو آنلاین را در یک پنل جمع می‌کند.
-                خبری از منوی کاغذی نیست و هر تغییری همان لحظه روی میز مشتری تازه می‌شود.
+                زودمیز به مهمان کمک می‌کند رستوران‌های اطراف، منو و امکان رزرو را یک‌جا بررسی کند؛
+                رستوران هم می‌تواند منو، میزها و سفارش‌های QR را از پنل مدیریت کند.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  to="/dashboard/register"
+                  to="/restaurants"
                   className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-bold text-primary-700 shadow-lift transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-50 active:scale-[.98]"
                 >
-                  <FaUtensils className="h-3.5 w-3.5" />
-                  ثبت‌نام رستوران
+                  <FaSearchLocation className="h-3.5 w-3.5" />
+                  پیدا کردن رستوران
                 </Link>
                 <Link
-                  to="/restaurants"
+                  to="/dashboard/register"
                   className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-5 py-3 text-sm font-bold text-white ring-1 ring-white/35 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/20 active:scale-[.98]"
                 >
-                  دیدن رستوران‌ها
+                  <FaUtensils className="h-3.5 w-3.5" />
+                  پنل رستوران
                 </Link>
               </div>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs font-bold text-white/90">
@@ -305,12 +299,12 @@ export default function Landing() {
         <div className="-mt-8 grid grid-cols-2 gap-3 rounded-3xl border border-gray-100 bg-white p-4 shadow-lift md:grid-cols-4 dark:border-gray-700 dark:bg-gray-800">
           {[
             {
-              value: isLoading ? "…" : `${toPersianNumber(restaurants.length)}+`,
-              label: "رستوران روی زودمیز",
+              value: isLoading ? "…" : toPersianNumber(restaurants.length),
+              label: "رستوران ثبت‌شده",
             },
-            { value: "رایگان", label: "سطح پایه، بدون قرارداد" },
-            { value: "۱۴ روز", label: "پنجره رزرو میز" },
-            { value: "لحظه‌ای", label: "سفارش، میز و گزارش" },
+            { value: "اطراف شما", label: "جست‌وجوی رستوران‌ها" },
+            { value: "تا ۱۴ روز", label: "بازه قابل انتخاب رزرو" },
+            { value: "QR میز", label: "مشاهده منو و ثبت سفارش" },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
               <p className="font-vazirmatn-title text-lg font-bold text-primary-600 dark:text-primary-300">
@@ -330,10 +324,11 @@ export default function Landing() {
               ویژگی‌ها
             </span>
             <h2 className="mt-2 font-vazirmatn-title text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">
-              هرچه رستوران برای یک شب شلوغ لازم دارد
+              ابزارهای مهمان و رستوران، کنار هم
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-gray-400">
-              از چیدن منو تا تحویل سفارش به آشپزخانه؛ همه در همزبان خود مشتری و در همان پنلی که مدیریت می‌کنید.
+              از پیدا کردن رستوران نزدیک و بررسی مسیر تا مدیریت منوی دیجیتال، میزها و سفارش‌های QR؛
+              زودمیز تجربه مهمان و کار روزانه رستوران را به هم وصل می‌کند.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -406,10 +401,10 @@ export default function Landing() {
             <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <span className="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-300">
-                  همین حالا آنلاین‌اند
+                  نمونه‌هایی از رستوران‌های ثبت‌شده
                 </span>
                 <h2 className="mt-2 font-vazirmatn-title text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">
-                  رستوران‌های منتخب
+                  رستوران‌های زودمیز
                 </h2>
               </div>
               <Link
@@ -457,112 +452,120 @@ export default function Landing() {
           </section>
         )}
 
-        {/* Testimonials */}
+        {/* Product value for each audience */}
         <section className="scroll-mt-24">
           <div className="mb-8 text-center">
             <span className="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-300">
-              نظرها
+              یک سامانه، دو تجربه
             </span>
             <h2 className="mt-2 font-vazirmatn-title text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">
-              مشتریان درباره ما چه می‌گویند
+              انتخاب راحت‌تر برای مهمان؛ مدیریت روشن‌تر برای رستوران
             </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-gray-500 dark:text-gray-400">
+              امکانات صفحه بر اساس جریان‌های فعلی سامانه معرفی شده‌اند؛ زمان مسیر تخمینی است و
+              نمایش ظرفیت و اطلاعات هر رستوران به داده ثبت‌شده و به‌روزرسانی آن وابسته است.
+            </p>
           </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {testimonials.map((testimonial, index) => (
-              <figure
-                key={testimonial.name}
-                style={{ animationDelay: `${index * 80}ms` }}
-                className="flex animate-fade-up flex-col gap-3 rounded-3xl border border-transparent bg-white p-5 shadow-card transition-all duration-300 hover:border-primary-200 hover:shadow-lift dark:bg-gray-800 dark:hover:border-primary-500/30"
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <article className="rounded-3xl border border-gray-100 bg-white p-6 shadow-card dark:border-gray-700 dark:bg-gray-800">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
+                <FaSearchLocation />
+              </span>
+              <h3 className="mt-4 font-vazirmatn-title text-lg font-bold text-gray-800 dark:text-gray-100">
+                برای مهمان
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                رستوران‌ها را جست‌وجو کنید، منو و اطلاعات ثبت‌شده را ببینید، مسیر تقریبی را در
+                صورت فعال بودن سرویس نقشه بررسی کنید و درخواست رزرو بفرستید.
+              </p>
+              <Link
+                to="/restaurants"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-600 dark:text-primary-300"
               >
-                <span className="font-vazirmatn-title text-3xl leading-none text-primary-200 dark:text-primary-500/30">
-                  ”
-                </span>
-                <blockquote className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">
-                  {testimonial.feedback}
-                </blockquote>
-                <figcaption className="mt-auto flex items-center gap-3 border-t border-dashed border-gray-200 pt-3 dark:border-gray-700">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-primary-400 to-accent font-vazirmatn-title text-sm font-bold text-white">
-                    {testimonial.name.charAt(0)}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-sm font-bold text-gray-800 dark:text-gray-100">
-                      {testimonial.name}
-                    </span>
-                    <span className="block truncate text-xs text-gray-500 dark:text-gray-400">
-                      {testimonial.position}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+                دیدن رستوران‌ها
+                <FaChevronDown className="h-3 w-3 -rotate-90" />
+              </Link>
+            </article>
+            <article className="rounded-3xl border border-gray-100 bg-white p-6 shadow-card dark:border-gray-700 dark:bg-gray-800">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
+                <FaTachometerAlt />
+              </span>
+              <h3 className="mt-4 font-vazirmatn-title text-lg font-bold text-gray-800 dark:text-gray-100">
+                برای رستوران
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                منو و میزها را در پنل تعریف کنید، لینک QR هر میز را در اختیار مهمان بگذارید و
+                سفارش‌ها و رزروهای ثبت‌شده را از بخش مدیریت پیگیری کنید.
+              </p>
+              <Link
+                to="/dashboard/register"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary-700 hover:text-primary-600 dark:text-primary-300"
+              >
+                ساخت حساب رستوران
+                <FaChevronDown className="h-3 w-3 -rotate-90" />
+              </Link>
+            </article>
           </div>
         </section>
 
-        {/* Pricing */}
-        <section ref={pricingRef} className="scroll-mt-24">
+        {/* Getting started */}
+        <section ref={gettingStartedRef} className="scroll-mt-24">
           <div className="mb-8 text-center">
             <span className="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-300">
-              تعرفه‌ها
+              شروع استفاده
             </span>
             <h2 className="mt-2 font-vazirmatn-title text-2xl font-bold text-gray-800 md:text-3xl dark:text-gray-100">
-              تعرفه‌های ما
+              از همین‌جا شروع کنید
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-gray-500 dark:text-gray-400">
-              بدون قرارداد بلندمدت؛ هر زمان می‌توانید سطح سرویس را تغییر دهید.
+              مهمان‌ها می‌توانند رستوران‌ها را ببینند؛ رستوران‌ها هم برای راه‌اندازی پنل حساب بسازند.
+              شرایط همکاری و تعرفه را پیش از شروع از تیم بپرسید.
             </p>
           </div>
-          <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
-            {pricingPlans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`flex flex-col gap-4 rounded-3xl p-5 transition-all duration-300 ${
-                  plan.highlighted
-                    ? "bg-gradient-to-bl from-primary-500 via-primary-600 to-accent text-white shadow-lift md:-translate-y-3"
-                    : "border border-gray-100 bg-white text-gray-800 shadow-card hover:shadow-lift dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-vazirmatn-title text-base font-bold">{plan.name}</h3>
-                  {plan.highlighted && (
-                    <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-primary-700">
-                      محبوب‌ترین
-                    </span>
-                  )}
-                </div>
-                <div>
-                  <p className="font-vazirmatn-title text-2xl font-bold">{plan.price}</p>
-                  {plan.period && (
-                    <p className={`mt-1 text-xs ${plan.highlighted ? "text-primary-50/90" : "text-gray-500 dark:text-gray-400"}`}>
-                      {plan.period}
-                    </p>
-                  )}
-                </div>
-                <p className={`text-sm leading-relaxed ${plan.highlighted ? "text-primary-50/90" : "text-gray-600 dark:text-gray-300"}`}>
-                  {plan.description}
-                </p>
-                <ul className="flex-1 space-y-2">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm">
-                      <FaCheckCircle
-                        className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                          plan.highlighted ? "text-white" : "text-primary-500 dark:text-primary-300"
-                        }`}
-                      />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                {plan.href.startsWith("mailto:") ? (
-                  <a href={plan.href} className={ctaLinkClass(plan.highlighted)}>
-                    {plan.cta}
-                  </a>
-                ) : (
-                  <Link to={plan.href} className={ctaLinkClass(plan.highlighted)}>
-                    {plan.cta}
-                  </Link>
-                )}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Link
+              to="/restaurants"
+              className="group rounded-3xl border border-gray-100 bg-white p-6 shadow-card transition-all hover:-translate-y-1 hover:border-primary-200 hover:shadow-lift dark:border-gray-700 dark:bg-gray-800"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
+                <FaSearchLocation />
+              </span>
+              <h3 className="mt-4 font-vazirmatn-title text-lg font-bold text-gray-800 group-hover:text-primary-700 dark:text-gray-100 dark:group-hover:text-primary-300">
+                دنبال رستوران می‌گردم
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                فهرست رستوران‌ها را ببینید، منوها را بررسی کنید و برای رزرو یا سفارش از QR میز اقدام کنید.
+              </p>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary-700 dark:text-primary-300">
+                ورود به فهرست رستوران‌ها
+                <FaChevronDown className="h-3 w-3 -rotate-90" />
+              </span>
+            </Link>
+            <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-card dark:border-gray-700 dark:bg-gray-800">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300">
+                <FaUtensils />
+              </span>
+              <h3 className="mt-4 font-vazirmatn-title text-lg font-bold text-gray-800 dark:text-gray-100">
+                می‌خواهم رستورانم را مدیریت کنم
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-300">
+                حساب بسازید و اطلاعات رستوران را ثبت کنید. برای اطلاع از شرایط جاری استفاده و هزینه‌ها با ما در تماس باشید.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to="/dashboard/register"
+                  className="inline-flex items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-primary-600"
+                >
+                  ثبت‌نام رستوران
+                </Link>
+                <a
+                  href="mailto:info@zoodmiz.ir"
+                  className="inline-flex items-center justify-center rounded-xl border border-primary-200 px-4 py-2.5 text-sm font-bold text-primary-700 transition-colors hover:bg-primary-50 dark:border-primary-500/30 dark:text-primary-300 dark:hover:bg-primary-500/10"
+                >
+                  پرسش درباره همکاری
+                </a>
               </div>
-            ))}
+            </div>
           </div>
         </section>
 
@@ -658,10 +661,10 @@ export default function Landing() {
           <span className="absolute -bottom-12 -right-8 h-52 w-52 rounded-full bg-accent/25 blur-3xl" />
           <div className="relative mx-auto max-w-2xl space-y-4">
             <h2 className="font-vazirmatn-title text-2xl font-bold text-white md:text-3xl">
-              امشب منوی رستورانت را روی میز بگذار
+              مهمان‌ها را به رستورانت نزدیک‌تر کن
             </h2>
             <p className="text-sm leading-relaxed text-gray-300">
-              ثبت‌نام کنید، سه غذا و سه میز تعریف کنید و لینک منو را چاپ کنید؛ بقیه‌اش با مشتری.
+              منو و میزها را در پنل ثبت کنید، QR میزها را در اختیار مهمان بگذارید و سفارش‌ها و رزروها را پیگیری کنید.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-1">
               <Link
@@ -669,7 +672,7 @@ export default function Landing() {
                 className="inline-flex items-center gap-2 rounded-2xl bg-primary px-5 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-500 active:scale-[.98]"
               >
                 <FaUserPlus className="h-3.5 w-3.5" />
-                شروع رایگان
+                ایجاد حساب رستوران
               </Link>
               <Link
                 to="/dashboard/login"
@@ -685,7 +688,7 @@ export default function Landing() {
       <Footer
         onFeaturesClick={() => scrollTo(featuresRef)}
         onHowClick={() => scrollTo(howRef)}
-        onPricingClick={() => scrollTo(pricingRef)}
+        onGettingStartedClick={() => scrollTo(gettingStartedRef)}
         onFaqClick={() => scrollTo(faqRef)}
         onContactClick={() => scrollTo(contactRef)}
       />

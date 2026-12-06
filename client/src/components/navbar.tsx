@@ -5,7 +5,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 interface NavbarProps {
   onFeaturesClick?: () => void;
   onHowClick?: () => void;
-  onPricingClick?: () => void;
+  onGettingStartedClick?: () => void;
   onFaqClick?: () => void;
   onContactClick?: () => void;
 }
@@ -13,14 +13,14 @@ interface NavbarProps {
 const linkClass =
   "relative text-sm text-gray-600 transition-colors duration-200 hover:text-primary-600 after:absolute after:bottom-[-6px] after:start-0 after:h-0.5 after:w-0 after:rounded-full after:bg-primary after:transition-all after:duration-300 hover:after:w-full dark:text-gray-300 dark:hover:text-primary-300";
 
-const Navbar = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onContactClick }: NavbarProps) => {
+const Navbar = ({ onFeaturesClick, onHowClick, onGettingStartedClick, onFaqClick, onContactClick }: NavbarProps) => {
   const [open, setOpen] = useState(false);
 
   const items = [
     { label: "خانه", to: "/", onClick: undefined },
     { label: "ویژگی‌ها", to: undefined, onClick: onFeaturesClick },
     { label: "چطور کار می‌کند", to: undefined, onClick: onHowClick },
-    { label: "تعرفه‌ها", to: undefined, onClick: onPricingClick },
+    { label: "شروع استفاده", to: undefined, onClick: onGettingStartedClick },
     { label: "پرسش‌ها", to: undefined, onClick: onFaqClick },
     { label: "تماس با ما", to: undefined, onClick: onContactClick },
   ];
@@ -35,8 +35,8 @@ const Navbar = ({ onFeaturesClick, onHowClick, onPricingClick, onFaqClick, onCon
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex h-16 items-center justify-between gap-3">
           <Link to="/" className="flex shrink-0 items-center gap-2">
-            <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-white shadow-card ring-1 ring-primary-100 dark:bg-gray-800 dark:ring-gray-700">
-              <img src="/photos/zoodmiz.svg" alt="لوگوی زودمیز" className="h-8 w-8" />
+            <span className="grid h-12 w-20 place-items-center">
+              <img src="/photos/zoodmiz.svg" alt="لوگوی زودمیز" className="h-11 w-full object-contain" />
             </span>
             <span className="bg-gradient-to-l from-primary-600 to-accent bg-clip-text font-vazirmatn-title text-xl font-bold text-transparent">
               زودمیز
