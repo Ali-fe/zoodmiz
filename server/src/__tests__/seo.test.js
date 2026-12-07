@@ -83,6 +83,26 @@ describe('technical SEO routes', () => {
     });
   });
 
+  test('serves locally stored restaurant feature photos as WebP', async () => {
+    const imageNames = [
+      'restaurant-discovery.webp',
+      'restaurant-reservation.webp',
+      'restaurant-route.webp',
+      'restaurant-menu-tablet.webp',
+      'restaurant-qr-order.webp',
+      'restaurant-order-service.webp',
+    ];
+
+    const responses = await Promise.all(
+      imageNames.map((imageName) => helpers.site.get(`/photos/${imageName}`)),
+    );
+
+    responses.forEach((response) => {
+      expect(response.status).toBe(200);
+      expect(response.headers['content-type']).toContain('image/webp');
+    });
+  });
+
   test('keeps the existing React landing and restaurant discovery routes with route-specific metadata', async () => {
     const [home, restaurants] = await Promise.all([
       helpers.site.get('/'),
