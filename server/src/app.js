@@ -6,10 +6,20 @@ const fs = require("fs/promises");
 const morgan = require('morgan');
 const { errorHandlerMiddleware } = require('./middeldwares/customMiddlewares');
 const { router: seoRouter, SITE_URL } = require('./seo/seoRouter');
+const { restoreVercelRequestPath } = require('./utils/vercelRequest');
 //const { NotFoundError } = require('./errors/customErrors');
 const cookieParser = require('cookie-parser')
 
 const app = express();
+app.use((req, res, next) => {
+    try {
+        restoreVercelRequestPath(req);
+    } catch (error) {
+        if (!(error instanceof TypeError)) return next(error);
+        return res.status(400).type('text/plain').send('Invalid request path');
+    }
+    next();
+});
 app.use(cookieParser());
 app.use(express.json());
 

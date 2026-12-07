@@ -67,7 +67,7 @@
 ## محدودیت‌ها و کارهای باقی‌مانده
 
 - این تغییرات هنوز روی دامنه production منتشر نشده‌اند؛ بعد از deploy باید HTML، redirectها، robots و sitemap روی دامنه canonical دوباره بررسی شوند.
-- خطای deployment بررسی‌شده از rewrite ثابت همه درخواست‌ها به `/api/index` می‌آمد: Vercel مسیر اصلی asset و API را به Express منتقل نمی‌کرد و Express برای JS/CSS پاسخ `API not found` می‌داد. rewrite اکنون مسیر اصلی را به Function منتقل می‌کند و `api/index.js` آن را پیش از اجرای Express بازمی‌گرداند؛ خروجی Vite همچنان در `server/public` ساخته می‌شود.
+- خطای deployment بررسی‌شده از rewrite درخواست‌ها به `/api/index` می‌آمد: Vercel مسیر اصلی درخواست را در `__vercel_path` می‌فرستد. مسیر در `api/index.js` و نیز در اولین middleware برنامه Express بازسازی می‌شود تا حتی اگر Function مستقیماً Express را اجرا کند، route صحیح API یا صفحه React انتخاب شود. assetهای Vite از rewrite به Function مستثنا هستند و خروجی همچنان در `server/public` ساخته می‌شود.
 - تنظیم فعلی Vercel از Function واحد `api/index.js` استفاده می‌کند. Root Directory باید ریشه مخزن باشد و `MONGO_URL` و `JWT_SECRET` در داشبورد Vercel تنظیم شده باشند. تغییرات محلی هنوز نیاز به commit/deploy دارند تا در URL منتشرشده فعال شوند.
 - Core Web Vitals، LCP، INP و CLS از داده میدانی یا Lighthouse اندازه‌گیری نشده‌اند؛ کاهش اندازه bundle ورودی با lazy loading انجام شده، اما نتیجه باید پس از deploy و روی موبایل واقعی اندازه‌گیری شود.
 - تبدیل خودکار تصاویر آپلودی به WebP/AVIF و تولید اندازه‌های responsive پیاده‌سازی نشده است. مخزن از قبل شامل تصاویر WebP است، اما تصاویر رستوران‌ها را می‌توان با فرمت‌های JPEG/PNG/GIF نیز آپلود کرد؛ بهینه‌سازی واقعی آن‌ها نیازمند خط پردازش تصویر و تصمیم محصولی است.

@@ -33,6 +33,25 @@ describe('technical SEO routes', () => {
     expect(restoreVercelRequestPath(directFunctionRequest)).toBe(false);
     expect(directFunctionRequest.url).toBe('/api/index');
 
+    const rewrittenApi = await helpers.site.get(
+      '/api/index?__vercel_path=%2Fapi%2Ftest&path=api%2Ftest',
+    );
+    expect(rewrittenApi.status).toBe(200);
+    expect(rewrittenApi.data).toEqual({ msg: 'test api response' });
+
+    const rewrittenRestaurantList = await helpers.site.get(
+      '/api/index?__vercel_path=%2Fapi%2Fcustomer%2Frestaurants&path=customer%2Frestaurants',
+    );
+    expect(rewrittenRestaurantList.status).toBe(200);
+    expect(rewrittenRestaurantList.data).toEqual({ restaurants: [] });
+
+    const rewrittenRestaurantsPage = await helpers.site.get(
+      '/api/index?__vercel_path=%2Frestaurants&path=restaurants',
+    );
+    expect(rewrittenRestaurantsPage.status).toBe(200);
+    expect(rewrittenRestaurantsPage.headers['content-type']).toContain('text/html');
+    expect(rewrittenRestaurantsPage.data).toContain('<div dir="rtl" id="root"></div>');
+
     const html = await helpers.site.get('/');
     const scriptPath = html.data.match(/src="(\/assets\/[^"]+\.js)"/)[1];
     const scriptRequest = { url: `/api/index?__vercel_path=${encodeURIComponent(scriptPath)}` };
